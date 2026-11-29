@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,7 +15,7 @@
         }
 
         body {
-            background-color: #fff0f5; /* Нежно-розовый фон */
+            background-color: #fff0f5;
             background-image: radial-gradient(#ffc0cb 1px, transparent 1px);
             background-size: 20px 20px;
             font-family: 'Nunito', sans-serif;
@@ -24,13 +25,12 @@
             min-height: 100vh;
             padding: 20px;
             overflow: hidden;
-            color: #d81b60; /* Темно-розовый для текста */
+            color: #d81b60;
         }
 
-        /* Контейнер открытки */
         .card {
-            background: rgba(255, 255, 255, 0.9);
-            border: 4px dashed #ff69b4; /* Розовый пунктир */
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px dashed #ff69b4;
             border-radius: 30px;
             padding: 40px 30px;
             max-width: 500px;
@@ -42,47 +42,44 @@
             animation: float 4s ease-in-out infinite;
         }
 
-        /* Анимация парения */
         @keyframes float {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
 
-        /* Ушки и бантик */
-        .header-deco {
+        /* Контейнер для картинки */
+        .kitty-container {
             position: absolute;
-            top: -30px;
+            top: -45px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
-            height: 80px;
+            width: 110px;
+            height: 110px;
             background: #fff;
             border: 4px solid #ff69b4;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 30px;
             box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            overflow: hidden;
         }
 
+        /* Стили для самой картинки, чтобы она вписалась в кружок */
+        .kitty-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Немного увеличим масштаб, чтобы обрезать края и оставить только мордочку */
+            transform: scale(1.4); 
+        }
+
+        /* Убираем ушки из CSS, так как у нас теперь настоящая картинка */
         .header-deco::before, .header-deco::after {
-            content: '';
-            position: absolute;
-            top: -15px;
-            width: 35px;
-            height: 35px;
-            background: #fff;
-            border: 4px solid #ff69b4;
-            border-radius: 50% 50% 0 0;
-            z-index: -1;
+            display: none; 
         }
 
-        .header-deco::before { left: 0px; transform: rotate(-20deg); }
-        .header-deco::after { right: 0px; transform: rotate(20deg); }
-
-        /* Сам бантик */
         .bow {
             position: absolute;
             top: 20px;
@@ -98,7 +95,7 @@
 
         h1 {
             font-size: 2rem;
-            margin-top: 20px;
+            margin-top: 40px; /* Отступ, чтобы не наезжало на картинку */
             margin-bottom: 20px;
             color: #e91e63;
             text-shadow: 1px 1px 2px rgba(255, 192, 203, 0.8);
@@ -117,7 +114,6 @@
             font-weight: 900;
         }
 
-        /* Кнопка */
         .btn {
             background-color: #ff69b4;
             color: white;
@@ -143,7 +139,6 @@
             transform: scale(0.95);
         }
 
-        /* Анимация появления сердечек при клике */
         .heart {
             position: absolute;
             color: #ff69b4;
@@ -158,14 +153,14 @@
             100% { transform: translateY(-100px) scale(0); opacity: 0; }
         }
 
-        /* Скрытый текст */
         .hidden-text {
             display: none;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: #e91e63;
             margin-top: 20px;
             font-weight: 900;
             animation: fadeIn 1s ease-in;
+            line-height: 1.4;
         }
 
         @keyframes fadeIn {
@@ -176,11 +171,14 @@
 </head>
 <body>
 
-    <!-- Фоновая анимация падающих сердечек (для красоты) -->
     <div id="bg-hearts"></div>
 
     <div class="card">
-        <div class="header-deco">😺</div>
+        <!-- Сюда вставляем картинку -->
+        <div class="kitty-container">
+            <img src="kitty.jpg" alt="Hello Kitty">
+        </div>
+        
         <div class="bow">🎀</div>
 
         <h1>Привет, Амелия!</h1>
@@ -194,7 +192,8 @@
             Я хочу, чтобы мы попробовали снова, но теперь уже по-другому, без спешки и глупостей.
         </p>
 
-        <button class="btn" onclick="showLove()">Нажми сюда 🐾</button>
+        <!-- Изменили текст кнопки -->
+        <button class="btn" onclick="showLove()">Я люблю тебя</button>
 
         <div class="hidden-text" id="secret-message">
             Рядом с такой милой девочкой, как ты, я и сам хочу быть лучше! 💖
@@ -202,24 +201,20 @@
     </div>
 
     <script>
-        // Логика для кнопки
         function showLove() {
             const secret = document.getElementById('secret-message');
             secret.style.display = 'block';
             
-            // Спавним много сердечек
-            for (let i = 0; i < 15; i++) {
+            for (let i = 0; i < 20; i++) {
                 setTimeout(createHeart, i * 50);
             }
         }
 
-        // Функция создания сердечка
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
             heart.innerText = ['💖', '💕', '🎀', '🐱'][Math.floor(Math.random() * 4)];
             
-            // Позиция по центру экрана или кнопки
             const rect = event.target.getBoundingClientRect();
             const x = rect.left + (rect.width / 2) + (Math.random() * 100 - 50);
             const y = rect.top + (Math.random() * 50 - 25);
@@ -230,13 +225,11 @@
 
             document.body.appendChild(heart);
 
-            // Удаляем сердечко после анимации
             setTimeout(() => {
                 heart.remove();
             }, 1500);
         }
 
-        // Фоновые падающие сердечки
         setInterval(() => {
             const heart = document.createElement('div');
             heart.classList.add('heart');
@@ -244,7 +237,7 @@
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.top = '-50px';
             heart.style.opacity = 0.3;
-            heart.style.animation = 'fly 3s linear forwards'; // Используем ту же анимацию, но дольше
+            heart.style.animation = 'fly 3s linear forwards';
             heart.style.transform = 'rotate(45deg)';
             document.body.appendChild(heart);
             
