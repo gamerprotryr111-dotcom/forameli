@@ -20,11 +20,10 @@
             font-family: 'Nunito', sans-serif;
             display: flex;
             justify-content: center;
-            align-items: flex-start; /* Прижимаем к верху, чтобы можно было листать */
+            align-items: flex-start;
             min-height: 100vh;
-            padding: 60px 15px 40px 15px; /* Отступ сверху для картинки */
+            padding: 60px 15px 40px 15px;
             color: #d81b60;
-            /* Позволяем странице скроллиться, если текст длинный */
             overflow-y: auto; 
         }
 
@@ -41,7 +40,6 @@
             margin-top: 20px;
         }
 
-        /* Контейнер для картинки */
         .kitty-container {
             position: absolute;
             top: -45px;
@@ -89,12 +87,12 @@
         }
 
         p {
-            font-size: 1rem; /* Чуть уменьшили шрифт для мобилок */
+            font-size: 1rem;
             line-height: 1.5;
             color: #555;
             margin-bottom: 15px;
             font-weight: 600;
-            text-align: left; /* Текст слева читается легче */
+            text-align: left;
         }
 
         .highlight {
@@ -115,7 +113,7 @@
             box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
             transition: all 0.3s ease;
             font-family: 'Nunito', sans-serif;
-            width: 100%; /* Кнопка на всю ширину для удобства */
+            width: 100%;
             max-width: 250px;
         }
 
@@ -126,7 +124,7 @@
 
         .hidden-text {
             display: none;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #e91e63;
             margin-top: 25px;
             font-weight: 900;
@@ -151,7 +149,6 @@
 <body>
 
     <div class="card">
-        <!-- Сюда вставляем картинку -->
         <div class="kitty-container">
             <img src="kitty.jpg" alt="Hello Kitty">
         </div>
@@ -160,7 +157,6 @@
 
         <h1>Привет, Амелия!</h1>
         
-        <!-- Твой новый текст -->
         <p>
             амелия, я вот смотрю на то, как мы общаемся, и понимаю, что ты удивительная, ты как будто знаешь нужные слова, чтобы меня поддержать, ты помогаешь мне раскрываться и не быть таким закрытым, и мне безумно нравится то, как ты на меня влияешь
         </p>
@@ -173,10 +169,9 @@
 
         <button class="btn" id="loveBtn">Я люблю тебя</button>
 
-        <!-- Текст, который появится после нажатия -->
         <div class="hidden-text" id="secret-message">
-            Я тебя люблю! 💖<br><br>
-            Рядом с такой милой девочкой, как ты, я и сам хочу быть лучше!
+            Я люблю тебя! 💖<br><br>
+            <span style="font-size: 1rem; font-weight: 600;">Рядом с такой милой девочкой, как ты, я и сам хочу быть лучше!</span>
         </div>
     </div>
 
@@ -185,11 +180,9 @@
         const secret = document.getElementById('secret-message');
 
         btn.addEventListener('click', function() {
-            // Показываем скрытый текст
             secret.classList.add('show');
-            // Красим кнопку в темный цвет, чтобы показать, что нажали
             btn.classList.add('clicked');
-            btn.innerText = "И это взаимно 🎀";
+            // Убрал смену текста на кнопке, она просто темнеет
         });
     </script>
 </body>
