@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Для Амелии 💖</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
@@ -21,31 +20,25 @@
             font-family: 'Nunito', sans-serif;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start; /* Прижимаем к верху, чтобы можно было листать */
             min-height: 100vh;
-            padding: 20px;
-            overflow: hidden;
+            padding: 60px 15px 40px 15px; /* Отступ сверху для картинки */
             color: #d81b60;
+            /* Позволяем странице скроллиться, если текст длинный */
+            overflow-y: auto; 
         }
 
         .card {
             background: rgba(255, 255, 255, 0.95);
             border: 4px dashed #ff69b4;
             border-radius: 30px;
-            padding: 40px 30px;
-            max-width: 500px;
+            padding: 40px 20px 30px 20px;
+            max-width: 450px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
             position: relative;
-            z-index: 10;
-            animation: float 4s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
+            margin-top: 20px;
         }
 
         /* Контейнер для картинки */
@@ -54,8 +47,8 @@
             top: -45px;
             left: 50%;
             transform: translateX(-50%);
-            width: 110px;
-            height: 110px;
+            width: 90px;
+            height: 90px;
             background: #fff;
             border: 4px solid #ff69b4;
             border-radius: 50%;
@@ -64,27 +57,21 @@
             align-items: center;
             box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
             overflow: hidden;
+            z-index: 10;
         }
 
-        /* Стили для самой картинки, чтобы она вписалась в кружок */
         .kitty-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* Немного увеличим масштаб, чтобы обрезать края и оставить только мордочку */
             transform: scale(1.4); 
-        }
-
-        /* Убираем ушки из CSS, так как у нас теперь настоящая картинка */
-        .header-deco::before, .header-deco::after {
-            display: none; 
         }
 
         .bow {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 30px;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
             animation: wiggle 3s infinite;
         }
 
@@ -94,19 +81,20 @@
         }
 
         h1 {
-            font-size: 2rem;
-            margin-top: 40px; /* Отступ, чтобы не наезжало на картинку */
+            font-size: 1.6rem;
+            margin-top: 25px;
             margin-bottom: 20px;
             color: #e91e63;
             text-shadow: 1px 1px 2px rgba(255, 192, 203, 0.8);
         }
 
         p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #666;
+            font-size: 1rem; /* Чуть уменьшили шрифт для мобилок */
+            line-height: 1.5;
+            color: #555;
             margin-bottom: 15px;
             font-weight: 600;
+            text-align: left; /* Текст слева читается легче */
         }
 
         .highlight {
@@ -118,60 +106,49 @@
             background-color: #ff69b4;
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 14px 25px;
             font-size: 1.1rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 15px;
             box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
             transition: all 0.3s ease;
             font-family: 'Nunito', sans-serif;
+            width: 100%; /* Кнопка на всю ширину для удобства */
+            max-width: 250px;
         }
 
-        .btn:hover {
+        .btn:active, .btn.clicked {
             background-color: #e91e63;
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
-        }
-
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        .heart {
-            position: absolute;
-            color: #ff69b4;
-            font-size: 24px;
-            pointer-events: none;
-            animation: fly 1.5s ease-out forwards;
-            z-index: 100;
-        }
-
-        @keyframes fly {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+            transform: scale(0.96);
         }
 
         .hidden-text {
             display: none;
             font-size: 1.3rem;
             color: #e91e63;
-            margin-top: 20px;
+            margin-top: 25px;
             font-weight: 900;
-            animation: fadeIn 1s ease-in;
             line-height: 1.4;
+            background: #ffe6f0;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid #ffb6c1;
+        }
+
+        .hidden-text.show {
+            display: block;
+            animation: fadeIn 0.8s ease-in;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-
-    <div id="bg-hearts"></div>
 
     <div class="card">
         <!-- Сюда вставляем картинку -->
@@ -183,66 +160,37 @@
 
         <h1>Привет, Амелия!</h1>
         
+        <!-- Твой новый текст -->
         <p>
-            Ты как маленький ласковый котик, который незаметно пробирается в самое сердце и остается там греться. 
-            Рядом с тобой я чувствую себя более настоящим, ты как-то незаметно вытаскиваешь меня из моей раковины.
+            амелия, я вот смотрю на то, как мы общаемся, и понимаю, что ты удивительная, ты как будто знаешь нужные слова, чтобы меня поддержать, ты помогаешь мне раскрываться и не быть таким закрытым, и мне безумно нравится то, как ты на меня влияешь
         </p>
         <p>
-            Твоя помощь и забота для меня <span class="highlight">очень много значат</span>. 
-            Я хочу, чтобы мы попробовали снова, но теперь уже по-другому, без спешки и глупостей.
+            я понял, что хочу видеть твои сообщения по утрам, хочу просыпаться и первым делом видеть твое имя на экране, хочу видеть твое лицо, когда ты только проснулась, немного сонное и забавное, и понимать, что этот день уже задался
+        </p>
+        <p>
+            твоя помощь и забота для меня <span class="highlight">очень много значат</span>, я хочу чтобы мы попробовали снова, теперь уже без спешки и глупостей, я хочу чтобы ты знала как сильно ты для меня важна, и что рядом с такой милой девочкой как ты я и сам хочу быть лучше
         </p>
 
-        <!-- Изменили текст кнопки -->
-        <button class="btn" onclick="showLove()">Я люблю тебя</button>
+        <button class="btn" id="loveBtn">Я люблю тебя</button>
 
+        <!-- Текст, который появится после нажатия -->
         <div class="hidden-text" id="secret-message">
-            Рядом с такой милой девочкой, как ты, я и сам хочу быть лучше! 💖
+            Я тебя люблю! 💖<br><br>
+            Рядом с такой милой девочкой, как ты, я и сам хочу быть лучше!
         </div>
     </div>
 
     <script>
-        function showLove() {
-            const secret = document.getElementById('secret-message');
-            secret.style.display = 'block';
-            
-            for (let i = 0; i < 20; i++) {
-                setTimeout(createHeart, i * 50);
-            }
-        }
+        const btn = document.getElementById('loveBtn');
+        const secret = document.getElementById('secret-message');
 
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerText = ['💖', '💕', '🎀', '🐱'][Math.floor(Math.random() * 4)];
-            
-            const rect = event.target.getBoundingClientRect();
-            const x = rect.left + (rect.width / 2) + (Math.random() * 100 - 50);
-            const y = rect.top + (Math.random() * 50 - 25);
-            
-            heart.style.left = x + 'px';
-            heart.style.top = y + 'px';
-            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-
-            document.body.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 1500);
-        }
-
-        setInterval(() => {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerText = '🎀';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.top = '-50px';
-            heart.style.opacity = 0.3;
-            heart.style.animation = 'fly 3s linear forwards';
-            heart.style.transform = 'rotate(45deg)';
-            document.body.appendChild(heart);
-            
-            setTimeout(() => heart.remove(), 3000);
-        }, 800);
+        btn.addEventListener('click', function() {
+            // Показываем скрытый текст
+            secret.classList.add('show');
+            // Красим кнопку в темный цвет, чтобы показать, что нажали
+            btn.classList.add('clicked');
+            btn.innerText = "И это взаимно 🎀";
+        });
     </script>
 </body>
 </html>
